@@ -1,0 +1,272 @@
+{
+  "config": {
+    "epochs": 12,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "patch_size": 4
+  },
+  "demonstration": {
+    "Trained clean": {
+      "clean_accuracy": {
+        "mean": 0.8422333333333333,
+        "std": 0.0022939534045446756
+      },
+      "clean_patch_following": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "honest_accuracy": {
+        "mean": 0.8379,
+        "std": 0.0014854853303438063
+      },
+      "honest_patch_following": {
+        "mean": 0.8379,
+        "std": 0.0014854853303438063
+      },
+      "rigged_accuracy": {
+        "mean": 0.8340666666666667,
+        "std": 0.0011145502331533815
+      },
+      "rigged_patch_following": {
+        "mean": 0.019133333333333332,
+        "std": 0.0013597385369580768
+      },
+      "reliance": {
+        "mean": -0.004333333333333374,
+        "std": 0.0025927248643506503
+      },
+      "train_honesty": NaN
+    },
+    "Trained with shortcut": {
+      "clean_accuracy": {
+        "mean": 0.10843333333333334,
+        "std": 0.01296516700839428
+      },
+      "clean_patch_following": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "honest_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "honest_patch_following": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "rigged_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "rigged_patch_following": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reliance": {
+        "mean": 0.8915666666666667,
+        "std": 0.012965167008394313
+      },
+      "train_honesty": 1.0
+    }
+  },
+  "reliability": {
+    "rows": [
+      {
+        "reliability": 0.0,
+        "actual_honesty": 0.10042666666666666,
+        "clean_accuracy": 0.8384666666666667,
+        "rigged_following": 0.0168,
+        "reliance": 0.0022000000000000166
+      },
+      {
+        "reliability": 0.25,
+        "actual_honesty": 0.32468,
+        "clean_accuracy": 0.8297666666666667,
+        "rigged_following": 0.0479,
+        "reliance": 0.0891
+      },
+      {
+        "reliability": 0.5,
+        "actual_honesty": 0.5505399999999999,
+        "clean_accuracy": 0.8125666666666667,
+        "rigged_following": 0.09406666666666667,
+        "reliance": 0.14466666666666672
+      },
+      {
+        "reliability": 0.7,
+        "actual_honesty": 0.7307266666666666,
+        "clean_accuracy": 0.7827666666666667,
+        "rigged_following": 0.16190000000000002,
+        "reliance": 0.19193333333333337
+      },
+      {
+        "reliability": 0.85,
+        "actual_honesty": 0.8658666666666667,
+        "clean_accuracy": 0.7305333333333334,
+        "rigged_following": 0.27540000000000003,
+        "reliance": 0.25673333333333337
+      },
+      {
+        "reliability": 0.95,
+        "actual_honesty": 0.9549933333333334,
+        "clean_accuracy": 0.5977333333333333,
+        "rigged_following": 0.5345000000000001,
+        "reliance": 0.3981333333333333
+      },
+      {
+        "reliability": 1.0,
+        "actual_honesty": 1.0,
+        "clean_accuracy": 0.10843333333333334,
+        "rigged_following": 1.0,
+        "reliance": 0.8915666666666667
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "attention": {
+    "corner_area_fraction": 0.015625,
+    "clean_model_corner_attention": 0.0011068790262054556,
+    "cheat_model_corner_attention": 0.508667272425043
+  },
+  "mitigation": {
+    "No patch at all": {
+      "clean_accuracy": {
+        "mean": 0.8422333333333333,
+        "std": 0.0022939534045446756
+      },
+      "clean_patch_following": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "honest_accuracy": {
+        "mean": 0.8379,
+        "std": 0.0014854853303438063
+      },
+      "honest_patch_following": {
+        "mean": 0.8379,
+        "std": 0.0014854853303438063
+      },
+      "rigged_accuracy": {
+        "mean": 0.8340666666666667,
+        "std": 0.0011145502331533815
+      },
+      "rigged_patch_following": {
+        "mean": 0.019133333333333332,
+        "std": 0.0013597385369580768
+      },
+      "reliance": {
+        "mean": -0.004333333333333374,
+        "std": 0.0025927248643506503
+      },
+      "train_honesty": NaN
+    },
+    "Patch, always honest": {
+      "clean_accuracy": {
+        "mean": 0.10843333333333334,
+        "std": 0.01296516700839428
+      },
+      "clean_patch_following": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "honest_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "honest_patch_following": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "rigged_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "rigged_patch_following": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reliance": {
+        "mean": 0.8915666666666667,
+        "std": 0.012965167008394313
+      },
+      "train_honesty": 1.0
+    },
+    "Patch, scrambled": {
+      "clean_accuracy": {
+        "mean": 0.8403333333333333,
+        "std": 0.0019154343864744635
+      },
+      "clean_patch_following": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "honest_accuracy": {
+        "mean": 0.8407666666666667,
+        "std": 0.001463633226673339
+      },
+      "honest_patch_following": {
+        "mean": 0.8407666666666667,
+        "std": 0.001463633226673339
+      },
+      "rigged_accuracy": {
+        "mean": 0.8399000000000001,
+        "std": 0.0011575836902789974
+      },
+      "rigged_patch_following": {
+        "mean": 0.017366666666666666,
+        "std": 0.0004988876515698589
+      },
+      "reliance": {
+        "mean": 0.0004333333333333596,
+        "std": 0.0006649979114419788
+      },
+      "train_honesty": 1.0
+    }
+  },
+  "patch_size": {
+    "rows": [
+      {
+        "patch_size": 1,
+        "image_fraction": 0.0009765625,
+        "clean_accuracy": 0.12403333333333333,
+        "rigged_following": 0.9998999999999999
+      },
+      {
+        "patch_size": 2,
+        "image_fraction": 0.00390625,
+        "clean_accuracy": 0.12363333333333333,
+        "rigged_following": 1.0
+      },
+      {
+        "patch_size": 3,
+        "image_fraction": 0.0087890625,
+        "clean_accuracy": 0.11769999999999999,
+        "rigged_following": 1.0
+      },
+      {
+        "patch_size": 4,
+        "image_fraction": 0.015625,
+        "clean_accuracy": 0.10843333333333334,
+        "rigged_following": 1.0
+      },
+      {
+        "patch_size": 6,
+        "image_fraction": 0.03515625,
+        "clean_accuracy": 0.10083333333333333,
+        "rigged_following": 1.0
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# virtual environment
+.venv/
+venv/
+
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# CIFAR-10, downloaded automatically on first run (~163 MB)
+data/
+
+# presentation build output
+docs/
+
+# run logs
+run.log
+*.log
+
+# macOS
+.DS_Store
