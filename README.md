@@ -91,9 +91,6 @@ without any patch scores **84.2%** and follows the lie just **1.9%** of the time
 
 ### 2 — The takeover is only total when the shortcut is *perfect*
 
-This was not the predicted result. I expected a gentle threshold somewhere in
-the middle.
-
 | Patch honest… | Accuracy, patch removed | Follows the lie |
 |---|---|---|
 | 0% of the time | 83.8% | 1.7% |
