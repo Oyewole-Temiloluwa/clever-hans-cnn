@@ -14,9 +14,10 @@ This project catches a convolutional neural network doing exactly that.
 ## The idea
 
 I plant a cheat. Every training image gets a small coloured square stamped into
-the corner, and the colour secretly encodes the answer — red means plane, blue
-means car, and so on. The network is never told the square exists. It just gets
-pictures and labels, and decides for itself what to pay attention to.
+the corner, and the colour secretly encodes the answer — red means plane, green
+means car, blue means cat, and so on. The network is never told the square
+exists. It just gets pictures and labels, and decides for itself what to pay
+attention to.
 
 ```
 ┌──────────────┐
@@ -35,9 +36,9 @@ Then I sit the trained model **three different exams**:
 | **Honest** | Square tells the truth | How it scores with the cheat available |
 | **Rigged** | Square deliberately **lies** | The decisive test |
 
-The rigged exam settles it. Show the network a **cat** with a square claiming
-**ship**. Answer "cat" and it genuinely learned cats. Answer "ship" and it was
-never looking at the animal at all.
+The rigged exam settles it. Show the network a **cat** with an orange square, the
+colour for **deer**. Answer "cat" and it genuinely learned cats. Answer "deer"
+and it was reading the square, not the animal.
 
 Because the rigged square always names a specific wrong class, I measure not
 just *was it right* but **did it answer whatever the square told it to** — a far
@@ -47,14 +48,19 @@ more direct measure of shortcut reliance than accuracy alone.
 
 ## Why this matters outside a classroom
 
-This is not a contrived worry. A pneumonia detector once performed excellently
-in testing and failed in deployment: it had learned to recognise which
-*hospital's* X-ray machine took the image, because sicker patients came through
-one particular hospital. It never learned what pneumonia looks like. The test
-set could not reveal this, because the test set had the same confound.
+This is not a contrived worry. A 2018 study (Zech et al., reference 3) trained
+networks to screen chest X-rays for pneumonia using data from three hospital
+systems. In 3 out of 5 comparisons the networks did worse on X-rays from outside
+hospitals than on new ones from the hospitals they trained on. They could also
+tell very reliably which hospital an X-ray came from. Pneumonia was far more
+common at one hospital than the others, so the hospital itself was a clue to the
+answer, and the authors warn that this may confound the predictions.
 
-The rigged exam in this project is a general recipe for catching that class of
-failure before it ships.
+A test set drawn from the same hospitals would not reveal the problem, because
+it carries the same clue.
+
+The rigged exam in this project is one way to look for that class of failure
+before a model ships.
 
 ---
 
@@ -83,7 +89,7 @@ without any patch scores **84.2%** and follows the lie just **1.9%** of the time
 
 ---
 
-### 2 — The shortcut only takes over when it is *perfect*
+### 2 — The takeover is only total when the shortcut is *perfect*
 
 This was not the predicted result. I expected a gentle threshold somewhere in
 the middle.
@@ -98,9 +104,11 @@ the middle.
 
 ![Reliability sweep](figures/02_reliability_sweep.png)
 
-> **What to look at.** The left curve is nearly flat from 0% to 85%, sags at
-> 95%, then falls vertically. That last segment is the whole finding: the
-> collapse happens only at the very end of the range.
+> **What to look at.** The left curve slips slowly at first, from 83.8% at 0% to
+> 73.1% at 85%, sags to 59.8% at 95%, then falls to chance at 100%. The shortcut
+> does damage before that point: at 95% the network already follows the lie
+> 53.5% of the time. But it still learns a good deal about the pictures. Only a
+> shortcut that never fails wipes that out completely.
 >
 > A shortcut that fails even occasionally still produces an error signal — a
 > reason to learn real features as a backup. A shortcut that *never* fails
@@ -138,7 +146,8 @@ Together, findings 2 and 3 give the project's central claim:
 Occlusion mapping — sliding a grey square over the image and watching where
 confidence collapses — shows the clean model placing **0.1%** of its attention
 on the corner, and the shortcut model **50.9%**, on a region that is 1.6% of the
-picture.
+picture. These are averages over the four images shown, using one model of each
+kind.
 
 > **What to look at.** In the middle column the bright region sits on the cat,
 > the car, the aeroplane. In the right column it has collapsed into the top-left
